@@ -1,7 +1,6 @@
 import PySimpleGUI as sg
 from countdown import countdown as cd
 
-
 sg.theme("TanBlue")
 min_secs_num = list(range(0,60))
 hours_nums = list((range(0,24)))
@@ -20,18 +19,15 @@ layout = [
         sg.Push(),
         sg.Spin(min_secs_list,size=(2,1),key='-SECS-LIST-BOX-',enable_events=True,readonly=True,initial_value=min_secs_list[0])],
         
-        [sg.Exit('Set CountDown Timer')]
-        
+        [sg.Exit('Set CountDown Timer')]        
         ]
 
 window = sg.Window('Countdown Timer',layout,element_justification='c')
-
 
 while True:
 	event, values = window.read()
 	if event == sg.WINDOW_CLOSED or event == 'Set CountDown Timer':
 		break
-
 window.close()
 
 hours_time = int(values.get('-HOUR-LIST-BOX-'))
