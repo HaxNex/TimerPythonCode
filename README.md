@@ -1,1 +1,1 @@
-Just a GUI Python Timer I built home you enjoy
+Just a GUI Python Timer I built hope you enjoy
