@@ -39,6 +39,7 @@ if timer_set:
 	hours_time = int(values.get('-HOUR-LIST-BOX-'))
 	mins_time = int(values.get('-MINS-LIST-BOX-'))
 	secs_time = int(values.get('-SECS-LIST-BOX-'))
+	sg.popup_notify('Timer Set')
 	cd((hours_time*60)+mins_time,secs_time)
 	sg.popup_auto_close('Timer Has Finished')
 	
