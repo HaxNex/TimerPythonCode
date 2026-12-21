@@ -1,5 +1,5 @@
 import PySimpleGUI as sg
-from countdown import countdown as cd
+import time
 
 sg.theme("TanBlue")
 min_secs_num = list(range(0,60))
@@ -23,6 +23,8 @@ layout = [
         [sg.Exit('Set CountDown Timer')]        
         ]
 
+
+
 window = sg.Window('Countdown Timer',layout,element_justification='c')
 
 while True:
@@ -39,8 +41,25 @@ if timer_set:
 	hours_time = int(values.get('-HOUR-LIST-BOX-'))
 	mins_time = int(values.get('-MINS-LIST-BOX-'))
 	secs_time = int(values.get('-SECS-LIST-BOX-'))
+	t = (hours_time*3600) + (mins_time*60) + secs_time
 	sg.popup_notify('Timer Set')
-	cd((hours_time*60)+mins_time,secs_time)
+	window2 = sg.Window('Time',[[sg.Text('Timer Set',key='-TIME-TEXT-')]],no_titlebar=True,location=(1450,800))
+	while True:
+		
+		event, values = window2.read(timeout=0)
+		if event == sg.WINDOW_CLOSED:
+			break
+
+		if t <= 0:
+			break
+
+		while t:
+			mins, secs = divmod(t, 60)
+			t -= 1
+			timer = '{:02d}:{:02d}'.format(mins, secs)
+			#print(timer)
+			window2['-TIME-TEXT-'].update(timer)
+			window2.read(timeout=0)
+			time.sleep(1)
+	window2.close()
 	sg.popup_auto_close('Timer Has Finished')
-	
-	
